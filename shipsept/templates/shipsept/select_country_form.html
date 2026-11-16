@@ -2,13 +2,35 @@
 {% block content %}
 <br> 
 <br> 
-<h5>   Ship route plots     </h5>
-<p >  Hello! Choose one of the options below to see the ship route plot of your choice </p>
+<h5>  Welcome to Ship route plots     </h5>
+<p >  Hello..! Choose one of the options below to see the ship route plot of your choice </p>
 <br> 
     <form action="" method="post">
     {% csrf_token %}
     {{ form }}
     <input type="submit" value="Submit">
     </form>
+    <h5 class="text-primary">        
+    </h5>
+    <br> 
+    <br> 
+    <br> 
+<h5>
+         Source Data
+    </h5>
+    <p > The data source for the graphs: 
+        <a href="https://avoindata.suomi.fi/data/fi/dataset/matkustaja-alusten-aikataulu-liikennointi-ja-sijaintitietoja-helsingin-ja-tallinnan-valilla/resource/6750998b-c488-49c7-a303-8973a63916d6#">Finnish Open Data Portal</a>
+        <br> FinEst Smart Mobility project (5.4.2018–15.3.2019) 
+        <br>   
+        <br>   
+    </p>
+<h5>
+         Welcome to join this project
+    </h5>
+    <p >
+         This is a not-for-profit open-source project for developing mapping possibilities. 
+        <br> The project's code and development path can be viewed on the Github page <a href="https://github.com/adikele/ships_in_the_sea/blob/main/README.md">https://github.com/adikele/ships_in_the_sea/blob/main/README.md</a>
+        <br> Would you like to contribute? Do you have suggestions? Please write to me (Aditya) at aditya.kelekar@gmail.com
+    </p>
 {% endblock %}
 

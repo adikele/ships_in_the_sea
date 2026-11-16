@@ -1,0 +1,5 @@
+# Ignore all files and directories starting with a dot
+.*
+
+# Whitelist the .gitignore file itself
+!.gitignore

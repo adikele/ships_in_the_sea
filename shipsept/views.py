@@ -22,6 +22,9 @@ import random
 import os
 #from django.conf import settings
 from  .megastar_helper_bends import *
+import sqlite3 as db
+
+FILE = 'ship_single_journey.csv'
 
 def index(request):
     return HttpResponse("Hello, world. You're at the polls index.")
@@ -34,9 +37,8 @@ def select_country_form(request):
     if request.method == "POST":
         form = CountrySelectForm(request.POST)
         if form.is_valid():  
-            df_meri = pd.read_csv('ship3.csv')
-            # Get the selected value       
-               #  ('ship2.csv') works fine
+            df_meri  = pd.read_csv(FILE, sep=';')
+            
             df_meri ['intermediate_points'] = [Point(xy) for xy in zip(df_meri['long'], df_meri['lat'] )]
             gdf_meri = geopandas.GeoDataFrame(df_meri, geometry='intermediate_points', crs="EPSG:4326")
             print (gdf_meri.head())
@@ -88,11 +90,15 @@ def map_plotter(gdf):
     gdf = geopandas.GeoDataFrame(gdf, geometry='intermediate_points', crs="EPSG:4326")
                     #gdf_meri = geopandas.GeoDataFrame(df_meri, geometry='intermediate_points', crs="EPSG:4326")
                            
-    API_KEY = "cb1_44x7_1_228b1801b8ba5a23cc98c411"
+    api_key = os.environ.get("MAP_API_KEY")
+
+    # If the API key is missing, raise an error to alert the developer
+    if not api_key:
+        raise RuntimeError("MAP_API_KEY not found in environment variables.")
 
     # Define the CARTO tile URL template including the key parameter
     # Styles available: voyager, positron, dark_all
-    tile_url = f"https://basemaps.cartocdn.com/rastertiles/voyager/{{z}}/{{x}}/{{y}}.png?key={API_KEY}"
+    tile_url = f"https://basemaps.cartocdn.com/rastertiles/voyager/{{z}}/{{x}}/{{y}}.png?key={api_key}"
     attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
 
     m = folium.Map([60.1, 24.5], zoom_start=10, tiles="cartodbpositron")
